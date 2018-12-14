@@ -1,4 +1,4 @@
-When checking the a case clause, a function clause, a receive clause and a clause in try and catch, we make use of information from the previous clauses to make the type checking more exact. When the type checker knows exactly what must have mismatched in the previous clauses for the execution to be able to reach the following clauses, those types can be excluded when checking the the rest of the clauses. This is called *type refinement*.
+When checking a case clause, a function clause, a receive clause or a clause in try and catch, we make use of information from the previous clauses to make the type checking more exact. When the type checker knows exactly what must have mismatched in the previous clauses for the execution to be able to reach the following clauses, those types can be excluded when checking the the rest of the clauses. This is called *type refinement*.
 
 ```Erlang
 -spec foo(apa | hest | 42) -> 42.
