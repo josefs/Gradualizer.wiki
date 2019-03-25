@@ -6,6 +6,9 @@ By including the below header file you get access to some utility syntax element
 -include_lib("gradualizer/include/gradualizer.hrl").
 ```
 
+If you don't want a hard dependency on Gradualizer in your project, you can
+copy the content to your project instead.
+
 The macro `?annotate_type/2` can be used to annotate an expression with a
 type.  This is useful to add type annotation after fetching a value from an
 ETS table, received a message on a known form or read from a dict, proplist,
