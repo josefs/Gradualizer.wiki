@@ -5,7 +5,7 @@ Welcome to the Gradualizer wiki!
 ## Gradualizer crashed!
 
 Gradualizer is still in alpha so all features of Erlang are not supported yet. With that said, we are always looking for good test cases! [Open a new issue](https://github.com/josefs/Gradualizer/issues/new) or post your crash in a relevant [existing issue](https://github.com/josefs/Gradualizer/issues?utf8=%E2%9C%93&q=is%3Aissue) and we will take a look!
-If you can, provide us with a way of running the crashing code - be it by minimizing the crashing code or by linking to a well configured open source repository.
+If you can, provide us with a way of running the crashing code - be it by minimizing the crashing code or by linking to a well configured open source repository. See also [[Known problems]].
 
 ## What files does Gradualizer check?
 
