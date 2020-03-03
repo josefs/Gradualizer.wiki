@@ -42,8 +42,8 @@ or `{:=, :=}`.
 
 2. For all mandatory associations `K2 := V2` in `M2`, there is a mandatory association `K1 := V1` in `M1` such that
 
-    1. `K1 :: K2`
-    2. `V1 :: V2`
+    * `K1 :: K2`
+    * `V1 :: V2`
 
 Mandatory associations with non-singletons key types
 ----------------------------------------------------
