@@ -7,6 +7,13 @@ If a map type doesn't mention a key of a certain type, such keys are *forbidden*
 
 Map types have the same syntax as map expressions, but with a different meaning of `=>` and `:=`, which may be confusing. We'll try to always use the words *map type* when we refer to a map type.
 
+### Examples
+
+
+* Type `#{}`: The empty map type has only one value: The empty map `#{}`. No keys are allowed.
+* Type `#{a := b}`: A map with a mandatory key of type `a` which maps to a value of type `b`. There is only one such map: `#{a => b}`.
+* Type `#{a => b}`: A map with an optional key `a`, so it has two values: `#{a => b}` and `#{}`.
+
 Subtyping
 ---------
 
@@ -14,13 +21,7 @@ Subtyping for map types needs some documentation. Here is a draft.
 
 A for subtyping in general, T1 is a subtype of T2 if all values/expressions/patterns of type T1 are also values/expressions/patterns of type T2. We use T1 :: T2 to denote subtyping. (It is actually *[[compatible subtyping]]*.)
 
-### Map type examples
-
-* Type `#{}`: The empty map type has only one value: The empty map `#{}`. No keys are allowed.
-* Type `#{a := b}`: A map with a mandatory key of type `a` which maps to a value of type `b`. There is only one such map: `#{a => b}`.
-* Type `#{a => b}`: A map with an optional key `a`, so it has two values: `#{a => b}` and `#{}`.
-
-We can see that `#{} :: #{a => b}` and `#{a := b} :: #{a => b}`.
+For the examples above, we can see that `#{} :: #{a => b}` and `#{a := b} :: #{a => b}`.
 
 ### Subtyping rule
 
