@@ -23,12 +23,14 @@ As for subtyping in general, T1 is a subtype of T2 if all values/expressions/pat
 
 For the examples above, we can see that `#{} :: #{a => b}` and `#{a := b} :: #{a => b}`.
 
-Short version: For a map type M1 to be a subtype of another map M2, there are two conditions to be fulfilled:
+### Subtyping rule, short version
+
+For a map type M1 to be a subtype of another map M2, there are two conditions to be fulfilled:
 
 1. All the allowed key in M2 must also be allowed in M1 and the associated values have to be subtypes of each other and
 2. All mandatory keys in M1 must also be mandatory in M2.
 
-### Subtyping rule
+### Subtyping rule, long version
 
 Given two map types `M1`, `M2`.
 
@@ -38,7 +40,7 @@ Given two map types `M1`, `M2`.
 
     * `K1 :: K2`,
     * `V1 :: V2`,
-    * <del>`<Assoc1>` is mandatory if `<Assoc2>` is mandatory,</del> [Deleted, since we have condition 2 below for mandatory associations]
+    * <del>`<Assoc1>` is mandatory if `<Assoc2>` is mandatory,</del> *[Deleted, since we have condition 2 below for mandatory associations. Is it correct to delete this bullet? /Viktor]*
     * the association `K2 <Assoc2> V2` is the first association in `M2` with a matching a key `K2` such that `K1 :: K2`.
 
     <del>The third bullet means that {*Assoc1*, *Assoc2*} must be one of the following three combinations: `{=>, =>}`, `{:=, =>}`
