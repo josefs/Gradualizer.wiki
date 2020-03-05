@@ -5,14 +5,23 @@ Map types can have **optional associations** `K => V` and **mandatory associatio
 
 If a map type doesn't mention a key of a certain type, such keys are *forbidden* in maps of that type. For example, `#{}` is the empty map type, so if a map value has any key at all, it is not a value of type `#{}`.
 
-Map types have the same syntax as map expressions, but with a different meaning of `=>` and `:=`, which may be confusing. We'll try to always use the words *map type* when we refer to a map type.
+Map types have the same syntax as map expressions and patterns, but with a different meanings of `=>` and `:=`, which may be confusing. We'll try to always use the words *map type* when we refer to a map type.
 
-### Examples
-
+### Map Type Examples
 
 * Type `#{}`: The empty map type has only one value: The empty map `#{}`. No keys are allowed.
 * Type `#{a := b}`: A map with a mandatory key of type `a` which maps to a value of type `b`. There is only one such map: `#{a => b}`.
 * Type `#{a => b}`: A map with an optional key `a`, so it has two values: `#{a => b}` and `#{}`.
+
+### Map Expressions
+
+The most specific type of the expression `{a => b}` is the type `#{a := b}`, since it contains only this and nothing else.
+
+A *map update* expressions such as `M#{a => b}` or `M#{a := b}` has the same type as `M`, with the addition `a := b`. If the key `a` is already in the type of `M`, it is replaced by `a := b` in the result type.
+
+### Map Patterns
+
+A pattern such as `#{a := b}` matches any map associating the key `a` to the value `b`, regardless of whether the value tested against this pattern is a map which also contains other keys and values. Thus, the pattern matches all values of type `#{a := b, any() => any()}`. (In some projects, such types are written using underscores for the catch-all association `#{a := b, _ => _}`.)
 
 Subtyping
 ---------
