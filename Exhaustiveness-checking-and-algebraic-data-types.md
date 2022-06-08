@@ -70,10 +70,10 @@ For example, matching on two initial elements of a list is not supported as it w
 ```erlang
 %% NEGATIVE EXAMPLE - this will not be checked for exhaustiveness!
 
--spec too_complex(list(integer())) -> empty | at_least_one | at_least_two.
+-spec too_complex(list(integer())) -> empty | exactly_one | at_least_two.
 too_complex([]) -> empty;
-too_complex([_ | _]) -> at_least_one;
-too_complex([_, _ | _]) -> at_least_two.  %% see https://github.com/josefs/Gradualizer/issues/423
+too_complex([Cs]) -> exactly_one;
+too_complex([C1, C2 | Cs]) -> at_least_two.
 ```
 
 TODO: provide an example with binary matching
