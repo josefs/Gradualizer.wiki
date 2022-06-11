@@ -40,7 +40,7 @@ We can define the following type and have it properly checked:
 
 -type complex_t() :: {string, string()}
                    | {list, list(allergen())}
-                   %| {atom, atom()}  %% see https://github.com/josefs/Gradualizer/issues/422
+                   | {atom, example_atom | another_atom}
                    | {binary, binary()}
                    | {record, record()}
                    | {map, #{non_empty := true}}
