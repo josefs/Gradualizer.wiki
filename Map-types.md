@@ -67,4 +67,4 @@ Mandatory associations with non-singletons key types
 
 A mandatory key is typically a singleton such as a specific atom or integer, but what if a mandatory association is used for a non-singleton type as the key? We interpret it as that *at least one* key of the type is required.
 
-Example: The type `#{a | b :: c}` is a map type where a key of type `a | b` is mandatory, i.e. `a` or `b`. Thus, the values of this type are `#{a :: c}`, `#{b :: c}` and `#{a :: c, b :: c}`.
+Example: The type `#{a | b := c}` is a map type where a key of type `a | b` is mandatory, i.e. `a` or `b`. Thus, the values of this type are `#{a := c}`, `#{b := c}` and `#{a := c, b := c}`.
