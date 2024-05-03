@@ -86,7 +86,7 @@ The dynamic type `any()` is treated as any other type in our version of LTAS. In
 
 When typechecking a polymorphic call in `type_check_expr_in/3`, we call `type_check_poly_call/4` and then check that the inferred type is a subtype of the expected type. We could instead first call `subtype_with_constraints/3` with the result type and expected type and add this constraints to all later generated constraints (as described in section 4 of the paper) but this would present the polymorphic type error even when it's not really needed, so we do it differently.
 
-For a list of known limitations, see [`[test/known_problems/should_fail/poly_should_fail.erl](https://github.com/josefs/Gradualizer/tree/master/test/known_problems/should_fail/poly_should_fail.erl)`](https://github.com/josefs/Gradualizer/tree/master/test/known_problems/should_fail/poly_should_fail.erl).
+For a list of known limitations, see [`test/known_problems/should_fail/poly_should_fail.erl`](https://github.com/josefs/Gradualizer/tree/master/test/known_problems/should_fail/poly_should_fail.erl).
 
 ## Bounded quantification
 In type specs, type variables may be upper-bounded by the `::` notation. For example `lists:keydelete/3` may be specced like this: `-spec lists:keydelete(any(), pos_integer(), [Tuple]) -> [Tuple] when Tuple :: tuple()`. The spec says that `lists:keydelete/3` is polymorphic in a similar way that `lists:filter/2` is polymorphic, but it works only on tuples. For example, based on this spec, `lists:keydelete(b, 1, [{a, 42}, {b, 43}, {c, 44}]` should result in the type `[{a, 42} | {b, 43} | {c, 44}]`. 
