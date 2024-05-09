@@ -68,11 +68,11 @@ The inclusion of `any()` in the type system brings unsoundness whenever `any()` 
 In high-level terms, the LTAS algorithm in Gradualizer works like this:
 1. when typechecking a polymorphic call, the function `type_check_poly_call/4` is called
 2. if `--solve_constraints` is not given, all type variables are replaced with `any()` and we proceed as usual
-3. the types of all arguments to the function call is inferred (even when in the *typechecking* mode)
-4. we than call `subtype_with_constraints/3` verifying that all argument types are subtypes of the parameter types, gathering constraints along the way (we get to constraints in a bit)
+3. the types of all arguments to the function call are inferred (even when in the *typechecking* mode)
+4. we then call `subtype_with_constraints/3` verifying that all argument types are subtypes of the parameter types, gathering constraints along the way (we get to constraints in a bit)
 5. if some argument type is not a subtype of the respective parameter type, we throw a (plain) type error
 6. we then combine all the gathered constraints
-7. we verify that the constraints are satisfiable and if not, we throw a polymorphic type error saying that some upper bound of a type variable is not a subtype of a lower bound (this error is a complex one so we try to raise it as rarely as possible)
+7. we verify that the constraints are satisfiable and if not, we throw a polymorphic type error saying that some lower bound of a type variable is not a subtype of a upper bound (this error is a complex one so we try to raise it as rarely as possible)
 8. then we take the constraints and compute a minimal substitution with respect to the result type of the called function (i.e., a substitution that minimizes the resulting type but still obeys the constraints)
 9. we apply the substitution on the result type and return it as the type of the application
 
@@ -82,7 +82,7 @@ Flexible type variables appear only in the `type_check_poly_call/4` function and
 
 When referring to a polymorphic function (`fun id/1`), `type_check_expr/2` replaces all type variables in its type to `any()`. Therefore for example `id(fun id/1)` is inferred to be of the type `fun ((any()) -> any())`.
 
-The dynamic type `any()` is treated as any other type in our version of LTAS. In particular, it may be used as a lower bound for some (flexible) type variable. This is useful when merging constraints. For example, when we generate constraints `{any() <: A}` and `{integer() <: A}`, we combine them as `{integer() | any() <: A}`. We may then choose `integer() | any()` choose in the substitution for `A` and it will mean that the resulting type must contain `integer()` but may also be greater (thus allowing to for example matching a bool on such type, but disallowing calling `atom_to_list` on it). 
+The dynamic type `any()` is treated as any other type in our version of LTAS. In particular, it may be used as a lower bound for some (flexible) type variable. This is useful when merging constraints. For example, when we generate constraints `{any() <: A}` and `{integer() <: A}`, we combine them as `{integer() | any() <: A}`. We may then choose `integer() | any()` in the substitution for `A` and it will mean that the resulting type must contain `integer()` but may also be greater (thus allowing to for example matching a bool on such type, but disallowing calling `atom_to_list` on it). 
 
 When typechecking a polymorphic call in `type_check_expr_in/3`, we call `type_check_poly_call/4` and then check that the inferred type is a subtype of the expected type. We could instead first call `subtype_with_constraints/3` with the result type and expected type and add this constraints to all later generated constraints (as described in section 4 of the paper) but this would present the polymorphic type error even when it's not really needed, so we do it differently.
 
