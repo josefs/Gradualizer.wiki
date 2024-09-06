@@ -59,7 +59,7 @@ And now, let's see a bad guy: `lists:filter(fun positive/1, [potato])`.  We know
 These three examples should give a taste of how the typechecking of polymorphic calls in Gradualizer behaves. More details may be found in the next subsection. 
 
 ### Implementation details
-In Gradualizer, the typechecking of polymorphic calls is based on the Local Type Argument Synthesis from the paper [Local Type Inference](https://www.cis.upenn.edu/~bcpierce/papers/lti-toplas.pdf) by Pierce and Turner (chapter 3). The paper is well written and may be worth reading if you are interested in understanding how Gradualizer works under the hood and already have some understanding of the theory behind typechecking and especially subtyping.
+In Gradualizer, the typechecking of polymorphic calls is based on the Local Type Argument Synthesis from the paper [Local Type Inference](https://www.cis.upenn.edu/~bcpierce/papers/lti-toplas.pdf) by Pierce and Turner (chapter 3). The paper is well written and may be worth reading if you are interested in understanding how Gradualizer works under the hood and already have some understanding of the theory behind typechecking and especially subtyping. There has also been a [Master's thesis](https://is.muni.cz/th/z0fb0/?lang=en) written about the implementation of LTI in Gradualizer, so it might also be worth checking out (mainly chapters 3 to 5) if you are interested.
 
 The type system used in the LTI paper is very simple, it has only base types, function types, type variables, top, and bottom. Our type system is much more convoluted, in particular by the gradual types (`any()`), unions, and intersection function types. Therefore, we extend must have extended it beyond the theory presented in the paper.
 
